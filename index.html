@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Michelle D. De Los Reyes | Portfolio</title>
+  <style>
+    /* Reset & Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #f8fafc;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    /* Navigation Bar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e2e8f0;
+      padding: 16px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #0f172a;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #475569;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #2563eb;
+    }
+
+    /* Section Layout */
+    section {
+      padding: 100px 8% 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h2.section-title {
+      font-size: 2rem;
+      color: #0f172a;
+      margin-bottom: 12px;
+      position: relative;
+      display: inline-block;
+    }
+
+    h2.section-title::after {
+      content: "";
+      display: block;
+      width: 50%;
+      height: 4px;
+      background: #2563eb;
+      border-radius: 2px;
+      margin-top: 6px;
+    }
+
+    /* Home / Hero Section */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 120px;
+    }
+
+    .greeting {
+      color: #2563eb;
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    #home h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    #home p {
+      font-size: 1.15rem;
+      color: #475569;
+      max-width: 600px;
+      margin-bottom: 32px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+    }
+
+    .btn-primary {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: #1d4ed8;
+    }
+
+    .btn-outline {
+      border: 2px solid #2563eb;
+      color: #2563eb;
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background-color: #eff6ff;
+    }
+
+    /* About Me Section */
+    .about-card {
+      background: #ffffff;
+      padding: 36px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      margin-top: 24px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .about-card p {
+      color: #334155;
+      margin-bottom: 16px;
+      font-size: 1.05rem;
+    }
+
+    .about-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Skills Section */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 28px;
+    }
+
+    .skill-card {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+    }
+
+    .skill-card h3 {
+      color: #0f172a;
+      margin-bottom: 12px;
+      font-size: 1.15rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: #eff6ff;
+      color: #1d4ed8;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Projects Section */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    .project-card {
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+    }
+
+    .project-card h3 {
+      font-size: 1.25rem;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .project-card p {
+      color: #475569;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .project-link {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Contact Section */
+    .contact-box {
+      background: #ffffff;
+      padding: 36px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+    }
+
+    .contact-info h3 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      color: #0f172a;
+    }
+
+    .contact-info p {
+      color: #475569;
+      margin-bottom: 16px;
+    }
+
+    .email-link {
+      display: inline-block;
+      font-weight: 600;
+      color: #2563eb;
+      text-decoration: none;
+      font-size: 1.05rem;
+      word-break: break-all;
+    }
+
+    .email-link:hover {
+      text-decoration: underline;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 24px;
+      background: #0f172a;
+      color: #94a3b8;
+      font-size: 0.9rem;
+      margin-top: 40px;
+    }
+
+    /* Mobile Menu Adjustment */
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 12px;
+        padding: 14px 5%;
+      }
+      .nav-links {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      section {
+        padding: 130px 5% 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">MICHELLE D. DE LOS REYES</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About Me</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Home Section -->
+  <section id="home">
+    <span class="greeting">Hello, I'm</span>
+    <h1>MICHELLE D. DE LOS REYES</h1>
+    <p>
+      Welcome to my portfolio! I am passionate about building clean, functional, and user-friendly digital experiences. Explore my background, skills, and recent work below.
+    </p>
+    <div class="btn-group">
+      <a href="#projects" class="btn btn-primary">View My Projects</a>
+      <a href="#contact" class="btn btn-outline">Contact Me</a>
+    </div>
+  </section>
+
+  <!-- About Me Section -->
+  <section id="about">
+    <h2 class="section-title">About Me</h2>
+    <div class="about-card">
+      <p>
+        Hi! I'm <strong>Michelle D. De Los Reyes</strong>. I enjoy solving problems, learning new technologies, and turning ideas into practical solutions.
+      </p>
+      <p>
+        Whether working independently or collaborating with a team, I focus on attention to detail, clear communication, and continuous growth in every project I take on.
+      </p>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Web Development</h3>
+        <div class="skill-tags">
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Responsive Design</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3>Tools & Software</h3>
+        <div class="skill-tags">
+          <span class="tag">Git & GitHub</span>
+          <span class="tag">VS Code</span>
+          <span class="tag">Microsoft Office</span>
+          <span class="tag">Canva / Figma</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3>Core Strengths</h3>
+        <div class="skill-tags">
+          <span class="tag">Problem Solving</span>
+          <span class="tag">Time Management</span>
+          <span class="tag">Team Collaboration</span>
+          <span class="tag">Communication</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div>
+          <h3>Project One</h3>
+          <p>A responsive web application built using HTML and CSS, designed to streamline daily tasks with a clean and intuitive interface.</p>
+        </div>
+        <a href="#contact" class="project-link">Request Demo &rarr;</a>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <h3>Project Two</h3>
+          <p>A structured management system dashboard featuring organized data tables, status tracking, and mobile-friendly layouts.</p>
+        </div>
+        <a href="#contact" class="project-link">Request Demo &rarr;</a>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <h3>Project Three</h3>
+          <p>A personal branding and portfolio website showcasing responsive design principles, smooth navigation, and accessible typography.</p>
+        </div>
+        <a href="#contact" class="project-link">Request Demo &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-box">
+      <div class="contact-info">
+        <h3>Get In Touch</h3>
+        <p>Have a question, project inquiry, or opportunity? Feel free to reach out directly via email or send a message using the form.</p>
+        <p>
+          <strong>Email:</strong><br />
+          <a href="mailto:delosreyesmichelle@gmail.com" class="email-link">delosreyesmichelle@gmail.com</a>
+        </p>
+      </div>
+
+      <form class="contact-form" action="mailto:delosreyesmichelle@gmail.com" method="post" enctype="text/plain">
+        <input type="text" name="name" placeholder="Your Name" required />
+        <input type="email" name="email" placeholder="Your Email" required />
+        <textarea name="message" rows="4" placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2026 Michelle D. De Los Reyes. All rights reserved.
+  </footer>
+
+</body>
+</html>
